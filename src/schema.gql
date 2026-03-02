@@ -1,0 +1,87 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Todos {
+  """The id of the todo"""
+  id: String!
+
+  """The todo id of the todo"""
+  myId: Int!
+
+  """The title of the todo."""
+  title: String!
+
+  """The body of the todo"""
+  body: String!
+
+  """The user that created the todo"""
+  user: User!
+}
+
+type User {
+  """Id of the user"""
+  id: String!
+
+  """The first name of the user"""
+  firstName: String!
+
+  """The last name of the user"""
+  lastName: String!
+
+  """The email of the user"""
+  email: String!
+
+  """The age of the user"""
+  age: Int
+  todos: [Todos!]!
+}
+
+type CreateUserResponse {
+  token: String!
+  user: User!
+}
+
+type LoginResponse {
+  token: String!
+  user: User!
+}
+
+type Query {
+  getHello: String!
+  users: [User!]!
+  user(email: String!): User!
+  todo(viewTodo: Float!): Todos!
+  todos: [Todos!]!
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): CreateUserResponse!
+  removeUser(id: String!): User!
+  login(LoginInput: LoginInput!): LoginResponse!
+  createTodo(createTodo: TodosInput!): Todos!
+  updateTodo(updateTodo: TodosInput!): Todos!
+  deleteTodo(deleteTodo: String!): Todos!
+}
+
+input CreateUserInput {
+  firstName: String!
+  lastName: String!
+  email: String!
+  password: String!
+  age: Int = 13
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input TodosInput {
+  title: String!
+  body: String!
+}
+
+type Subscription {
+  todoAdded: Todos!
+}
